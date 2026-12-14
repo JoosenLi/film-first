@@ -1,0 +1,10 @@
+media_*/
+out_*.mp4
+clips/
+out/
+deck/build/
+deck/qa/
+deck/unpacked/
+__pycache__/
+*.tmp.mp4
+node_modules/
