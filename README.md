@@ -6,7 +6,8 @@ Ask an agent directly for animated slides and you tend to get boxes that fly in.
 
 ## The 3-minute film
 
-<!-- Drag film-first-intro.mp4 into this line on github.com (Edit README); GitHub replaces it with an inline player. -->
+https://github.com/user-attachments/assets/88fe0ed4-a97b-4dcb-9372-2f9153787205
+
 
 The film introduces the method and was itself made with these two skills, as was the deck cut from it.
 
