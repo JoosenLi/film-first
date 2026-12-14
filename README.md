@@ -4,6 +4,14 @@ Two [Agent Skills](https://agentskills.io) for making scientific talks that move
 
 Ask an agent directly for animated slides and you tend to get boxes that fly in. Ask it for a film first, where every motion is code computed from a formula, then cut the slides out of the film, and the mathematics itself moves.
 
+## The 3-minute film
+
+<!-- Drag film-first-intro.mp4 into this line on github.com (Edit README); GitHub replaces it with an inline player. -->
+
+The film introduces the method and was itself made with these two skills, as was the deck cut from it.
+
+## The skills
+
 | Skill | What it does |
 |---|---|
 | [`paper-to-film`](skills/paper-to-film) | Paper + figures + ten lines of your own story → a narrated explainer film in the style of 3Blue1Brown, built with [manim](https://www.manim.community) |
@@ -40,6 +48,8 @@ A 20-second example project lives in `skills/paper-to-film/assets/example` and `
 - Every click changes something; the last click turns the page.
 
 ## Credits
+
+The two programming memes in the film were found online; their original authors are unknown. The film is not covered by the MIT licence of the code.
 
 manim was created by Grant Sanderson for 3Blue1Brown; these skills use Manim Community Edition. Narration: Kokoro-82M. Video: FFmpeg. Slides: PptxGenJS.
 
