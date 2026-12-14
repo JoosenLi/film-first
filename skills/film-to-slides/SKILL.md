@@ -18,6 +18,12 @@ Why GIFs: an agent is not yet accurate at cutting video (clips come out a little
 Motion
 - **A clip that changes the layout does not loop.** Things that fly in, move, grow a diagram or leave: play once, then stay as the finished layout. A build that repeats looks broken.
 - **Only motion that stays in place may loop**: a curve breathing with its parameter, a clip playing inside its frame. After a build, the picture is replaced by the same layout with only that in-place motion looping.
+- **Decide per click state, from what the beat is about**, not from what happens to move. Read the narration line and ask what the audience should watch:
+  - the *arrival* of the content (a diagram assembling, a list growing, panels sliding into place): it plays once and stays;
+  - the *dynamics themselves* (a width changing with its parameter, a wave propagating, a reconstruction converging): they loop, at a fixed position;
+  - both (the scene assembles, then something meaningful keeps moving): build once, then loop only the moving part in place (`settle=loop_of(...)`);
+  - motion that is only decoration or a transition: it plays once, or becomes a still.
+  When the meaning is not clear from the narration, it plays once: a missing loop is harmless, a repeating build looks broken. Tell the author which states you made loop, so they can overrule you.
 - **Never a still picture under a moving one.** When a new picture enters, the old one leaves in the same click.
 - Motion is GIF, not MP4. Every GIF is composited on exactly the slide's background colour, so no rectangle or border shows.
 
@@ -51,7 +57,7 @@ Text and layout
    - `reg=(x0, x1, y0, y1)` crops a region of the stage (film units); `photo=True` for regions with photographs or film frames;
    - `clip(video, ss, t, box)` an in-place loop from other footage; `picture(path, box)` a static image; `'keep'` keeps the previous picture; `None` removes it;
    - `head=` the native headline of the state, `note=` its spoken line, `natives=` native text and chips (`text_at`, `chips_row`), `bullet=` a checklist line, `refs=` the footnote.
-   For every state decide: does this clip change the layout (plays once) or move in place (loops)? When unsure, it plays once.
+   For every state, apply the motion rules above (layout change: once; dynamics in place: loop; both: build then in-place loop) and list your choices for the author.
 4. **Build**: `python scripts/gen.py` (cuts GIFs and stills into `deck/build/`), `node scripts/build.js` (pptxgenjs; `npm install pptxgenjs` once), `python scripts/post.py "Deck name"` (theme colours, fade transitions, click animations, the build-to-settled swaps) -> `out/<Deck name>.pptx`.
 5. **Look at every click state**: `python scripts/qa.py` renders each state of each slide (`deck/qa/sheet*.png`, one row per slide, one column per click) and checks the machine-checkable rules. Look at every tile: overflowing headlines, leftovers from the previous state, anything under or over a picture.
 6. **Deliver, and say what is unverified.** LibreOffice renders states, not playback: GIF timing and click behaviour must be tried once in PowerPoint itself (see below).

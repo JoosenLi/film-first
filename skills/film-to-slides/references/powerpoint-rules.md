@@ -16,6 +16,13 @@
 | does the above and then something keeps moving in place | build + loop | `gif(s, a, b, settle=loop_of(m, 'k'))` | plays once, then the same layout with only the in-place motion looping |
 | only moves in place (parameter sweep, clip in a frame) | loop | `gif(s, a, b, loop=True)` | loops |
 
+Worked examples (from the talk these skills were made for):
+- Code on the left, its render on the right, then the curve stretches with sigma: the code and the panel arriving is a build (once); the stretching curve is the point of the beat (loop in place).
+- Three film clips side by side under a title: they sit at fixed positions and their content is the message (loop).
+- A colour legend assembling term by term under an equation: arrival of content (once, then still).
+- A slider sweeping sigma while both transforms change width: the dynamics are the physics (loop).
+- A filmstrip that slides in and splits into four click tiles: layout change (once); the live tile that then plays inside its frame may loop in place.
+
 A loop must be seamless: its last frame is its first. For a parameter sweep, go there and back. For something periodic, hold for a whole number of periods (make rotating markers complete whole turns in that time).
 
 ## How the animations are written

@@ -63,6 +63,7 @@ Work in a project folder; set `FILM_DIR` to it. `scripts/` in this skill is used
            self.close()
    ```
    `self.mark('name')` names a moment for the slide export; `self.settle(...)` and `self.fo(...)` are explained in `film-to-slides`.
+   If slides will be cut from the film, think about each beat's motion while writing it: a beat whose point is a dynamic (a parameter sweep, a propagating wave) should end on the frame it started from, or get a `self.settle(...)` hold, so the slide can loop it in place; a beat that only assembles the layout needs nothing more, because on the slide it plays once and stays.
 5. **Look before you render.** `scripts/render.sh l scenes.py S1` (480p, seconds), then `python scripts/sheet.py out_l_S1.mp4 sheet.png 3 8 12` and look at the frames with the most on screen. Fix overlaps, text off screen, colours. Only then `scripts/render.sh h scenes.py S1 S2 ...` (1080p, 30 fps), one file per scene.
 6. **Assemble.** `python scripts/assemble.py "Film title" S1 S2 ...` joins the scenes without re-encoding, lays each narration clip at its beat, and writes `out/<title>.mp4`, `.srt` and a timestamped narration sheet.
 7. **Review by timestamp.** Send the film with the narration sheet. The author answers "at 1:49, ...". Change that scene only, re-render that file, re-assemble. Expect several rounds; keep every standing instruction from earlier rounds.
